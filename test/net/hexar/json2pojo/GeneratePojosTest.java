@@ -18,6 +18,8 @@ public class GeneratePojosTest {
         assertEquals("Piñata", GeneratePojos.formatClassName("piñata"));
         assertEquals("Test", GeneratePojos.formatClassName("1Test"));
         assertEquals("InvalidChars", GeneratePojos.formatClassName("Invalid@$%@#$^&#%@Chars"));
+        assertEquals("Field1", GeneratePojos.formatClassName("1"));
+        assertEquals("Field_1", GeneratePojos.formatClassName("-1"));
     }
 
     @Test
@@ -30,6 +32,8 @@ public class GeneratePojosTest {
         assertEquals("mPiñata", GeneratePojos.formatFieldName("piñata", true));
         assertEquals("mTest", GeneratePojos.formatFieldName("1Test", true));
         assertEquals("mInvalidChars", GeneratePojos.formatFieldName("Invalid@$%@#$^&#%@Chars", true));
+        assertEquals("mField1", GeneratePojos.formatFieldName("1", true));
+        assertEquals("mField_1", GeneratePojos.formatFieldName("-1", true));
     }
 
     @Test
@@ -42,6 +46,8 @@ public class GeneratePojosTest {
         assertEquals("piñata", GeneratePojos.formatFieldName("piñata", false));
         assertEquals("test", GeneratePojos.formatFieldName("1Test", false));
         assertEquals("invalidChars", GeneratePojos.formatFieldName("Invalid@$%@#$^&#%@Chars", false));
+        assertEquals("field1", GeneratePojos.formatFieldName("1", false));
+        assertEquals("field_1", GeneratePojos.formatFieldName("-1", false));
     }
 
 }

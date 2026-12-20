@@ -564,7 +564,25 @@ class GeneratePojos {
             }
         }
 
+        if (formattedName.length() == 0 || !Character.isJavaIdentifierStart(formattedName.charAt(0))) {
+            return makeFallbackIdentifier(propertyName);
+        }
         return formattedName.toString();
+    }
+
+    /**
+     * Creates a valid identifier from a property name that has no usable leading identifier character.
+     *
+     * @param propertyName the original property name.
+     * @return a valid Java identifier derived from the original property name.
+     */
+    private static String makeFallbackIdentifier(String propertyName) {
+        final StringBuilder identifier = new StringBuilder("field");
+        for (int charIndex = 0; charIndex < propertyName.length(); charIndex++) {
+            char c = propertyName.charAt(charIndex);
+            identifier.append(Character.isJavaIdentifierPart(c) ? c : '_');
+        }
+        return identifier.toString();
     }
 
     //endregion
